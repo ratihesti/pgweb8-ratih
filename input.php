@@ -23,7 +23,7 @@ $sql = "INSERT INTO penduduk (kecamatan, longitude, latitude, luas, jumlah_pendu
 VALUES ('$kecamatan', $longitude, $latitude, $luas, $jumlah_penduduk)";
 
 if ($conn->query($sql) === TRUE) {
-    echo "Data baru berhasil disimpan.<br><a href='index.html'>Kembali ke form</a>";
+    echo "Data baru berhasil disimpan.<br><a href='index.html'>Kembali ke form</a><br><a href='peta.php'>Kembali ke Web GIS</a>";
 } else {
     echo "Error: " . $sql . "<br>" . $conn->error;
 }

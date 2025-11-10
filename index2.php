@@ -16,6 +16,9 @@ if ($conn->connect_error) {
 $sql = "SELECT * FROM penduduk";
 $result = $conn->query($sql);
 
+echo "<a href='index.html'> Form Input</a><br><br>";
+echo "<a href='peta.php'> Web GIS</a><br><br>";
+
 if ($result->num_rows > 0) {
     echo "<h2>Data Penduduk</h2>";
     echo "<table border='1' cellspacing='0' cellpadding='5'>
@@ -25,6 +28,7 @@ if ($result->num_rows > 0) {
                 <th>Latitude</th>
                 <th>Luas</th>
                 <th>Jumlah Penduduk</th>
+                <th colspan='2'>Aksi</th>
             </tr>";
     while($row = $result->fetch_assoc()) {
         echo "<tr>
@@ -33,6 +37,8 @@ if ($result->num_rows > 0) {
                 <td>".$row["latitude"]."</td>
                 <td>".$row["luas"]."</td>
                 <td align='right'>".$row["jumlah_penduduk"]."</td>
+                <td><a href=delete.php?id=".$row["id"].">hapus</a></td>
+                <td><a href=edit/index.php?id=".$row["id"].">edit</a></td>
             </tr>";
     }
     echo "</table>";
